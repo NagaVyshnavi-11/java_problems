@@ -1,45 +1,52 @@
+
 class Payment {
 
     void pay(double amount) {
-        System.out.println("Payment is processing");
+        System.out.println("Making a payment of " + amount);
     }
 }
 
+// Child class 1
 class CreditCardPayment extends Payment {
 
-    //Override
+    @Override
     void pay(double amount) {
-        System.out.println("Paid " + amount + " using Credit Card");
+        System.out.println("Paid Rs." + amount + " using Credit Card");
     }
 }
 
+// Child class 2
 class UPIPayment extends Payment {
 
-    //Override
+    @Override
     void pay(double amount) {
-        System.out.println("Paid " + amount + " using UPI");
+        System.out.println("Paid Rs." + amount + " using UPI");
     }
 }
 
+// Child class 3
 class CashPayment extends Payment {
 
-    //Override
+    @Override
     void pay(double amount) {
-        System.out.println("Paid " + amount + " using Cash");
+        System.out.println("Paid Rs." + amount + " using Cash");
     }
 }
 
+// Main class
 public class Main {
 
     public static void main(String[] args) {
 
-        CreditCardPayment c = new CreditCardPayment();
-        c.pay(1000);
+        Payment p;
 
-        UPIPayment u = new UPIPayment();
-        u.pay(2000);
+        p = new CreditCardPayment();
+        p.pay(5000);
 
-        CashPayment cash = new CashPayment();
-        cash.pay(3000);
+        p = new UPIPayment();
+        p.pay(2000);
+
+        p = new CashPayment();
+        p.pay(1000);
     }
 }
